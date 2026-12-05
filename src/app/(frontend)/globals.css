@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+
+/* Design tokens, taken from the Figma file */
+@theme {
+  --color-paper: #f7f4ed;
+  --color-card: #fffcf6;
+  --color-surface: #efeae0;
+  --color-line: #c9beb0;
+  --color-ink: #24211f;
+  --color-muted: #554d46;
+  --color-accent: #a33c32;
+  --color-star-empty: #e2dacd;
+
+  --font-serif: var(--font-instrument-serif), 'Times New Roman', serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  /* Tailwind v4 resets buttons to the default cursor; restore the pointer. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Chamfered (8px) card corners from the Figma masks */
+@utility notch-bottom {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px)
+  );
+}
+@utility notch-top {
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%, 0 8px);
+}
+
+/* Vertical rhythm: section spacing tokens. Mobile and desktop follow the Figma frames; tablet sits in between. */
+:root {
+  --page-pad-y: 2rem;
+  --section-pad-b: 2rem;
+  --section-gap: 3rem;
+  --stack-gap: 2rem;
+}
+@media (min-width: 768px) {
+  :root {
+    --page-pad-y: 2.5rem;
+    --section-pad-b: 2.5rem;
+    --section-gap: 3.5rem;
+    --stack-gap: 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --page-pad-y: 3rem;
+    --section-pad-b: 3rem;
+    --section-gap: 4rem;
+    --stack-gap: 3rem;
+  }
+}
+
+@utility page-stack {
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--page-pad-y);
+  row-gap: var(--section-gap);
+}
+@utility page-stack-tight {
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--page-pad-y);
+  row-gap: var(--stack-gap);
+}
+
+/* Soft scrollbar for dropdown lists: slim, no arrows, no track, only a pale thumb. */
+@utility scroll-soft {
+  scrollbar-width: thin;
+  scrollbar-color: #ddd4c7 transparent;
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track,
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #ddd4c7;
+    border-radius: 9999px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--color-line);
+  }
+}
