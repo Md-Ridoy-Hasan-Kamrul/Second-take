@@ -1,11 +1,11 @@
 import path from 'path'
-import { fileURLToPath } from 'url'
 import type { Payload } from 'payload'
 
 import { clara, critics, films } from './data'
 import { extraReviews, reviewText } from './reviews'
 
-const dirname = path.dirname(fileURLToPath(import.meta.url))
+// Resolved from the project root so it also works inside Vercel's serverless bundle.
+const IMAGES_DIR = path.join(process.cwd(), 'src', 'seed', 'images')
 
 const ADMIN_EMAIL = 'admin@secondtake.dev'
 const ADMIN_PASSWORD = 'secondtake'
@@ -33,7 +33,7 @@ export async function seed(payload: Payload) {
     const doc = await payload.create({
       collection: 'media',
       data: { alt: file.replace('.png', '').replace(/-/g, ' ') },
-      filePath: path.join(dirname, 'images', file),
+      filePath: path.join(IMAGES_DIR, file),
     })
     media.set(file, doc.id)
   }

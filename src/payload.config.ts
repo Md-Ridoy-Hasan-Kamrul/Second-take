@@ -11,6 +11,8 @@ import { Films } from './collections/Films'
 import { Reviews } from './collections/Reviews'
 import { Pages } from './collections/Pages'
 import { SiteSettings } from './globals/SiteSettings'
+import { DATABASE_URL } from './lib/storage'
+import { migrations } from './migrations'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -26,7 +28,8 @@ export default buildConfig({
   // Dev falls back to a fixed secret; production needs PAYLOAD_SECRET.
   secret: process.env.PAYLOAD_SECRET || (process.env.NODE_ENV === 'production' ? '' : 'dev-only-secret'),
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
-  db: sqliteAdapter({ client: { url: process.env.DATABASE_URI || 'file:./second-take.db' } }),
+  // Development syncs the schema automatically; production runs the migrations on startup.
+  db: sqliteAdapter({ client: { url: DATABASE_URL }, prodMigrations: migrations }),
   sharp,
   // Empty database on first run: load the sample content.
   onInit: async (payload) => {
