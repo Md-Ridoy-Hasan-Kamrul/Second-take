@@ -1,5 +1,7 @@
 import { withPayload } from '@payloadcms/next/withPayload'
+import { createRequire } from 'module';
 
+const require = createRequire(import.meta.url);
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   agentRules: false,
@@ -7,4 +9,4 @@ const nextConfig = {
   outputFileTracingIncludes: { '/**/*': ['./src/seed/images/**'] },
 }
 
-export default withPayload(nextConfig, { devBundleServerPackages: false })
+export default withPayload(nextConfig, { devBundleServerPackages: false });
